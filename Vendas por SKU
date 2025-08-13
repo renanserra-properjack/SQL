@@ -1,0 +1,12 @@
+SELECT 
+  a.itens_codigo, 
+  SUM(a.itens_quantidade) AS TOTAL,
+  b.ecommerce_nomeecommerce
+FROM `banco-de-dados-proper-jack.tiny.tinyerp_pedidos_detalhes_itens` a
+JOIN `banco-de-dados-proper-jack.tiny.tinyerp_pedidos_detalhes` b
+  ON a.id_pedido = b.id_pedido
+WHERE a.itens_codigo = "CONFIDENT"
+  AND a.pedido_data_pedido BETWEEN "2025-07-20" AND "2025-08-13"
+  AND a.pedido_situacao IN ("Aprovado", "Faturado", "Enviado", "Entregue", "Pronto para envio", "Preparando envio")
+  AND b.ecommerce_nomeecommerce = "Shopify"
+GROUP BY a.itens_codigo, b.ecommerce_nomeecommerce; -- código para pesquisar venda de produtos por SKU, período e marketplace
