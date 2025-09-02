@@ -1,0 +1,6 @@
+SELECT created_at, contact_email, financial_status, tags FROM `banco-de-dados-proper-jack.Shopify.shopify_orders` 
+
+WHERE created_at >= "2025-05-01 00:00:00" AND created_at < "2025-05-31 23:59:59" AND tags LIKE "%ciclo-001%" AND financial_status = "PAID"
+
+
+LIMIT 1000
